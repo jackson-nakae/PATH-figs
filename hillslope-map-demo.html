@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interactive Hillslope Map Demo</title>
+    <link rel="stylesheet" href="static/css/interactive-hillslope-map.css" />
+    <script src="https://unpkg.com/deck.gl@8.9.36/dist.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f7f7f7;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="hillmap"></div>
+
+    <script type="module">
+      import {initInteractiveHillslopeMap} from "./static/js/interactive-hillslope-map.js";
+
+      await initInteractiveHillslopeMap({
+        containerId: "hillmap",
+        csvUrl: "gatecreek_threshold_analysis_results_50.csv",
+        hillslopesUrl: "subcatchments.WGS.geojson",
+        channelsUrl: "channels.WGS.geojson",
+        initialSdyd: 200,
+        initialSddc: 200,
+        height: 520
+      });
+    </script>
+  </body>
+</html>

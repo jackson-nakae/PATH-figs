@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interactive Cost Surface Demo</title>
+    <link rel="stylesheet" href="static/css/interactive-cost-surface.css" />
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f7f7f7;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="costsurface"></div>
+
+    <script type="module">
+      import {initInteractiveCostSurface} from "./static/js/interactive-cost-surface.js";
+
+      await initInteractiveCostSurface({
+        containerId: "costsurface",
+        csvUrl: "gatecreek_threshold_analysis_results_50.csv",
+        initialSdyd: 200,
+        initialSddc: 200,
+        height: 520
+      });
+    </script>
+  </body>
+</html>
